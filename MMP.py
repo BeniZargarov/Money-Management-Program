@@ -1,15 +1,21 @@
-from PyQt5 import QtGui, QtCore, QtWidgets
-from PyQt5.QtWidgets import *
+from PySide6 import QtGui, QtCore, QtWidgets
+from PySide6.QtWidgets import *
 from ProgramGui import Ui_allprograms
-from PyQt5.QtCore import QTime, QTimer
+from PySide6.QtCore import QTime, QTimer
 from datetime import *
 import glob
 import operator
+import os
 
 class MoneyMP(QMainWindow, Ui_allprograms):
 
     def __init__(self):
         super().__init__()
+
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        self.data_path = os.path.join(base_dir, "program files\\data_MMP.txt")
+        self.actions_path = os.path.join(base_dir, "program files\\actions_MMP.txt")
+
         self.setupUi(self)
 
         self.main_totalmoney.setText("Total Money - 0")
@@ -28,14 +34,14 @@ class MoneyMP(QMainWindow, Ui_allprograms):
         self.add_data()
         self.gui_fix()
 
-        exist_data = glob.glob("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt")
+        exist_data = glob.glob(self.data_path)
         if not exist_data:
-            file_create = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "a")
+            file_create = open(self.data_path, "a")
             file_create.close()
 
-        exist_actions = glob.glob("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt")
+        exist_actions = glob.glob(self.actions_path)
         if not exist_actions:
-            file_create = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+            file_create = open(self.actions_path, "a")
             file_create.close()
 
         self.list_lists = [self.main_list_1, self.main_list_2, self.main_list_3]
@@ -135,7 +141,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
         self.main_list_2.clear()
         self.main_list_3.clear()
 
-        file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+        file = open(self.data_path, "r")
         file_data = file.read()
 
         printed_line_number = 0
@@ -170,7 +176,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
         check_if_digit = self.add_name_textbox.toPlainText().isdigit()
         check_if_letter = self.add_amount_textbox.toPlainText().isalpha()
 
-        file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+        file = open(self.data_path, "r")
         lines = file.read()
         file.close()
         for line in lines.split("\n"):
@@ -236,15 +242,15 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                 self.add_name_textbox.clear()
                 self.add_amount_textbox.clear()
             else:
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+                file = open(self.data_path, "r")
                 file_text = file.read()
                 file.close()
                 if file_text == "":
-                    file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "a")
+                    file = open(self.data_path, "a")
                     file.write(f"{self.add_name_textbox.toPlainText()} - {self.add_amount_textbox.toPlainText()}")
                     file.close()
                 else:
-                    file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "a")
+                    file = open(self.data_path, "a")
                     file.write(f"\n{self.add_name_textbox.toPlainText()} - {self.add_amount_textbox.toPlainText()}")
                     file.close()
 
@@ -254,7 +260,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                 today = date.today()
                 ac_date = today.strftime("%d/%m/%Y")
                 actions = f"added {self.add_name_textbox.toPlainText()} with {self.add_amount_textbox.toPlainText()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -922,7 +928,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
 
         ops = {"+": operator.add, "-": operator.sub}
 
-        file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+        file = open(self.data_path, "r")
         lines = file.read()
         file.close()
 
@@ -944,7 +950,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -958,7 +964,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_1.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -997,7 +1003,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1011,7 +1017,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_2.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1051,7 +1057,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
                 today = date.today()
@@ -1064,7 +1070,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_3.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1102,7 +1108,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1116,7 +1122,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_4.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1154,7 +1160,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1168,7 +1174,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_5.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1206,7 +1212,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1220,7 +1226,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_6.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1258,7 +1264,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1272,7 +1278,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_7.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1310,7 +1316,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1324,7 +1330,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_8.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1362,7 +1368,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1376,7 +1382,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_9.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1414,7 +1420,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1428,7 +1434,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_10.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1466,7 +1472,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1480,7 +1486,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_11.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1518,7 +1524,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1532,7 +1538,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_12.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1570,7 +1576,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1584,7 +1590,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_13.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1622,7 +1628,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1636,7 +1642,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_14.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1674,7 +1680,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1688,7 +1694,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_15.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1726,7 +1732,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1740,7 +1746,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_16.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1778,7 +1784,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1792,7 +1798,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_17.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1830,7 +1836,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1844,7 +1850,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_18.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1882,7 +1888,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1896,7 +1902,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_19.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1934,7 +1940,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -1948,7 +1954,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_20.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -1986,7 +1992,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2000,7 +2006,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_21.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2038,7 +2044,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2052,7 +2058,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_22.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2090,7 +2096,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2104,7 +2110,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_23.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2142,7 +2148,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2156,7 +2162,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_24.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2194,7 +2200,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2208,7 +2214,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_25.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2246,7 +2252,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2260,7 +2266,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_26.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2298,7 +2304,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2312,7 +2318,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_27.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2350,7 +2356,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2364,7 +2370,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_28.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2402,7 +2408,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2416,7 +2422,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_29.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2454,7 +2460,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2468,7 +2474,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_30.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2506,7 +2512,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2520,7 +2526,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_31.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2558,7 +2564,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2572,7 +2578,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_32.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2610,7 +2616,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2624,7 +2630,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_33.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2662,7 +2668,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2676,7 +2682,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_34.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2714,7 +2720,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2728,7 +2734,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_35.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2766,7 +2772,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2780,7 +2786,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_36.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2818,7 +2824,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2832,7 +2838,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_37.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2870,7 +2876,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2884,7 +2890,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_38.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2922,7 +2928,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2936,7 +2942,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_39.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -2974,7 +2980,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -2988,7 +2994,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_40.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3026,7 +3032,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3040,7 +3046,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_41.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3078,7 +3084,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3092,7 +3098,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_42.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3130,7 +3136,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3144,7 +3150,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_43.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3182,7 +3188,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3196,7 +3202,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_44.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3234,7 +3240,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3248,7 +3254,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_45.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3286,7 +3292,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3300,7 +3306,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_46.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3338,7 +3344,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3352,7 +3358,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_47.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3390,7 +3396,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3404,7 +3410,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_48.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3442,7 +3448,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3456,7 +3462,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_49.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3494,7 +3500,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3508,7 +3514,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_50.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3546,7 +3552,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3560,7 +3566,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_51.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3598,7 +3604,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3612,7 +3618,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_52.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3650,7 +3656,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3664,7 +3670,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_53.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3702,7 +3708,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3716,7 +3722,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_54.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3754,7 +3760,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3768,7 +3774,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_55.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3806,7 +3812,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3820,7 +3826,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_56.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3858,7 +3864,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3872,7 +3878,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_57.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3910,7 +3916,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3924,7 +3930,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_58.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -3962,7 +3968,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -3976,7 +3982,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_59.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -4014,7 +4020,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                             new_data = f"{file_line}"
                         else:
                             new_data = f"{new_data}\n{file_line}"
-                file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+                file = open(self.data_path, "w")
                 file.write(new_data)
                 file.close()
 
@@ -4028,7 +4034,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
                     for_from = "from"
                 name = new_line.split(" ")[0]
                 actions = f"{add_sub} {for_from} {name} {self.edit_amount_60.text()} money at {ac_date}\n"
-                actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+                actions_file = open(self.actions_path, "a")
                 actions_file.write(actions)
                 actions_file.close()
 
@@ -4079,7 +4085,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
             else:
                 selected_line_text3 = ""
 
-            file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+            file = open(self.data_path, "r")
             lines = file.read()
             file.close()
 
@@ -4101,11 +4107,11 @@ class MoneyMP(QMainWindow, Ui_allprograms):
             ac_date = today.strftime("%d/%m/%Y")
             name = selected_line_text1.split(" ")[0] + selected_line_text2.split(" ")[0] + selected_line_text3.split(" ")[0]
             actions = f"removed {name} at {ac_date}"
-            actions_file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\\actions_MMP.txt", "a")
+            actions_file = open(self.actions_path, "a")
             actions_file.write(actions)
             actions_file.close()
 
-            file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "w")
+            file = open(self.data_path, "w")
             file.write(new_data)
             file.close()
 
@@ -4122,7 +4128,7 @@ class MoneyMP(QMainWindow, Ui_allprograms):
         self.main_delete_button.show()
 
     def total_money(self):
-        file = open("C:\Users\iliaz\PycharmProjects\Mega Management Program\program files\data_MMP.txt", "r")
+        file = open(self.data_path, "r")
         lines = file.read()
         file.close()
 
@@ -4140,4 +4146,4 @@ if __name__ == "__main__":
     app = QtWidgets.QApplication(sys.argv)
     gui = MoneyMP()
     gui.show()
-    app.exec_()
+    app.exec()
